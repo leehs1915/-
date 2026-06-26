@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 const navItems = [
   { label: '메뉴', href: '#menu' },
   { label: '가게 소개', href: '#about' },
+  { label: '구매하기', href: '#order' },
   { label: '오시는 길', href: '#location' },
 ]
 

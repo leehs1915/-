@@ -45,7 +45,7 @@ export default function Menu() {
             </div>
 
             <p className="text-[#6b4c3b] leading-relaxed mb-6">
-              국내산 대추를 듬뿍 넣어 정성껏 구워낸 안가네의 시그니처 대추빵입니다.
+              설탕없이 순수 대추로 정성껏 만들어진 안가네 대추빵 입니다.
               달콤하고 쫄깃한 식감과 대추의 은은한 향이 어우러져,
               한 번 맛보면 잊을 수 없는 특별한 맛을 선사합니다.
             </p>

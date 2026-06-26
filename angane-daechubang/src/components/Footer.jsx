@@ -4,7 +4,7 @@ export default function Footer() {
       <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="text-center md:text-left">
           <p className="text-white font-bold text-lg">안가네 대추빵 세종점</p>
-          <p className="text-sm mt-1">세종특별자치시 보듬4로 9, 1층 123호 · 010-1234-5678</p>
+          <p className="text-sm mt-1">세종특별자치시 보듬4로 9, 1층 123호 · 044-860-0404</p>
         </div>
         <div className="text-sm text-center md:text-right">
           <p>영업시간: 매일 10:00 – 19:00</p>
