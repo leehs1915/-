@@ -3,9 +3,16 @@ import { motion } from 'framer-motion'
 const PHONE = '044-860-0404'
 const HOURS = '매일 10:00 – 19:00'
 
+const PRICE_LIST = [
+  { unit: '1개', price: '2,500원' },
+  { unit: '4개', price: '10,000원' },
+  { unit: '선물박스 소 (6개)', price: '15,000원' },
+  { unit: '선물박스 대 (12개)', price: '29,000원' },
+]
+
 const notices = [
   '모든 제품은 당일 생산되며, 재고 소진 시 판매가 종료됩니다.',
-  '택배 주문은 전화로 수량 및 배송 일정을 확인 후 발송됩니다.',
+  '택배는 2만원 이상 주문 시 가능하며, 전화로 수량 및 배송 일정을 확인 후 발송됩니다.',
   '냉동 보관 시 최대 2주, 냉장 보관 시 3~4일 이내 드시길 권장합니다.',
   '방부제를 사용하지 않아 빠른 소비를 권장합니다.',
 ]
@@ -38,27 +45,44 @@ export default function Order() {
         >
           <div className="md:flex">
             {/* 이미지 */}
-            <div
-              className="md:w-1/2 h-72 md:h-auto flex items-center justify-center"
-              style={{ background: 'linear-gradient(135deg, #eedfc8, #d4a96a)' }}
-            >
-              <div className="text-center">
-                <div className="text-9xl mb-3">🍞</div>
-                <p className="text-[#6b4c3b]/60 text-sm">사진 준비 중</p>
+            <div className="md:w-1/2 h-72 md:h-auto overflow-hidden bg-[#eedfc8] relative">
+              <img
+                src="https://www.menutong.com/data/file/sangto/2040034937_uNT7Q4JY_2c041bbecb9cff09120fd309d83174d5713a07d3.jpg"
+                alt="안가네 대추빵"
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.target.style.display = 'none'
+                  e.target.nextSibling.style.display = 'flex'
+                }}
+              />
+              <div
+                className="w-full h-full items-center justify-center text-9xl hidden"
+                style={{ background: 'linear-gradient(135deg, #eedfc8, #d4a96a)' }}
+              >
+                🍞
               </div>
             </div>
 
             {/* 상품 정보 */}
             <div className="md:w-1/2 p-8 md:p-10 flex flex-col justify-center">
               <p className="text-[#8b1a1a] text-xs font-semibold tracking-widest mb-2 uppercase">Signature</p>
-              <h3 className="text-[#3d2b1f] text-3xl font-bold mb-2">대추빵</h3>
-              <p className="text-[#8b1a1a] text-xl font-bold mb-4">15,000원 이상</p>
+              <h3 className="text-[#3d2b1f] text-3xl font-bold mb-4">대추빵</h3>
 
-              <p className="text-[#6b4c3b] leading-relaxed text-sm mb-6">
+              <p className="text-[#6b4c3b] leading-relaxed text-sm mb-5">
                 설탕없이 순수 대추로 정성껏 만들어진 안가네 대추빵 입니다.
               </p>
 
-              <div className="flex flex-wrap gap-2 mb-8">
+              {/* 가격표 */}
+              <div className="grid grid-cols-2 gap-2 mb-6">
+                {PRICE_LIST.map(({ unit, price }) => (
+                  <div key={unit} className="bg-[#fdf8f3] rounded-xl p-3 border border-[#e8d5c0]">
+                    <p className="text-[#6b4c3b] text-xs mb-0.5">{unit}</p>
+                    <p className="text-[#8b1a1a] text-base font-bold">{price}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap gap-2 mb-6">
                 {['국내산 대추', '방부제 무첨가', '당일 생산'].map((tag) => (
                   <span
                     key={tag}
